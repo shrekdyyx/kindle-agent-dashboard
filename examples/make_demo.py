@@ -67,9 +67,12 @@ def main() -> int:
         {"key": "antigravity", "name": "Antigravity", "badge": "运行中",
          "lines": ["● 示例会话 · 正在分析日志"]},
     ]
-    home = v2_render.render_home({"running_total": 1, "pending_total": 1}, cards, now)
+    demo_battery = {"pct": 82, "chg": 0}     # fake battery: 82%, not charging
+    home = v2_render.render_home({"running_total": 1, "pending_total": 1}, cards, now,
+                                 battery=demo_battery)
     shot = v2_render.render_shot("Orca", "overview", now, shot_img=fake_window(),
-                                 meta={"content_rect": [0, 0, 600, 650], "inverted": False})
+                                 meta={"content_rect": [0, 0, 600, 650], "inverted": False},
+                                 battery=demo_battery)
     with open(os.path.join(OUT, "demo-home.png"), "wb") as f:
         f.write(home)
     with open(os.path.join(OUT, "demo-shot.png"), "wb") as f:
