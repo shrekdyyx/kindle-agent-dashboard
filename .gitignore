@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Runtime data
+logs/
+evidence/
+*.log
+*.pid
+
+# Local config / secrets
+.env
+.env.*
+config.local.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
